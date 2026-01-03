@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Xml.Serialization;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering.Universal.Internal;
 
@@ -9,15 +11,8 @@ public class RollWheel : MonoBehaviour
     public List<float> rots;
     public List<float> chances;
     public float rollTime;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-    }
+    public TextMeshProUGUI baltext;
+    public Handler handler;
 
     private IEnumerator RollAnim(int final)
     {
@@ -29,6 +24,10 @@ public class RollWheel : MonoBehaviour
         }
         transform.GetChild(0).GetComponent<AudioSource>().Play();
         transform.rotation = Quaternion.Euler(new Vector3(0f, -90f, rots[final]));
+        if(rollTime == 4)
+        {
+            baltext.text = "Balance: $" + handler.balance.ToString();
+        }
     }
 
     public int Roll()
