@@ -16,6 +16,10 @@ public class RollWheel : MonoBehaviour
 
     private IEnumerator RollAnim(int final)
     {
+        if(rollTime == 4)
+        {
+            baltext.text = "Balance: $" + handler.balance.ToString();
+        }
         float startTime = Time.time;
         while (Time.time - startTime < rollTime)
         {
