@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,7 +15,10 @@ public class Handler : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if(Input.GetKeyDown("r"))
+        {
+            Roll();
+        }
     }
 
     void Roll()
@@ -25,6 +29,23 @@ public class Handler : MonoBehaviour
         foreach (RollWheel wheel in wheels)
         {
             results.Add(wheel.Roll());
+        }
+
+        if(results[0] == results[1] && results[1] == results[2])
+        {
+            balance += Mathf.Pow(2, results[0]+1) * 10;
+        }
+        if(results[0] == results[1] && results[1] != results[2])
+        {
+            balance += results[0] * 10;
+        }
+        if(results[0] != results[1] && results[1] == results[2])
+        {
+            balance += results[1] * 10;
+        }
+        if(results[0] == results[2] && results[0] != results[1])
+        {
+            balance += results[0] * 10;
         }
     }
 }

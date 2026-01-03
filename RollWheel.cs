@@ -17,7 +17,6 @@ public class RollWheel : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
     }
 
     private IEnumerator RollAnim(int final)
