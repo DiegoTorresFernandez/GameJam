@@ -44,15 +44,15 @@ public class Handler : MonoBehaviour
         }
         if(results[0] == results[1] && results[1] != results[2])
         {
-            balance += (results[0]+2) * 10;
+            balance += (results[0]+0) * 10;
         }
         if(results[0] != results[1] && results[1] == results[2])
         {
-            balance += (results[1]+2) * 10;
+            balance += (results[1]+0) * 10;
         }
         if(results[0] == results[2] && results[0] != results[1])
         {
-            balance += (results[0]+2) * 10;
+            balance += (results[0]+0) * 10;
         }
     }
 }
