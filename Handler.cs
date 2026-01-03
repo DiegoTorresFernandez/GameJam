@@ -18,18 +18,14 @@ public class Handler : MonoBehaviour
     void Update()
     {
         if(rolltime <= 0f) rolling = false;
-        if(Input.GetKeyDown("r") && !rolling)
-        {
-            rolling = true;
-            rolltime = 4.5f;
-            Roll();
-        }
         if(rolling) rolltime-=Time.deltaTime;
     }
 
-    void Roll()
+    public void Roll()
     {
-
+        if(rolling) return;
+        rolling = true;
+        rolltime = 4.5f;
         balance -= 10f;
         transform.GetChild(0).GetComponent<AudioSource>().Play();
         List<int> results = new List<int>();
