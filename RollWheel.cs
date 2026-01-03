@@ -13,11 +13,13 @@ public class RollWheel : MonoBehaviour
     public float rollTime;
     public TextMeshProUGUI baltext;
     public Handler handler;
+    float initbal;
 
     private IEnumerator RollAnim(int final)
     {
         if(rollTime == 4)
         {
+            initbal = handler.balance;
             baltext.text = "Balance: $" + handler.balance.ToString();
         }
         float startTime = Time.time;
@@ -31,6 +33,13 @@ public class RollWheel : MonoBehaviour
         if(rollTime == 4)
         {
             baltext.text = "Balance: $" + handler.balance.ToString();
+            if(initbal >= handler.balance)
+            {
+                transform.GetChild(1).GetComponent<AudioSource>().Play();
+            } else
+            {
+                transform.GetChild(2).GetComponent<AudioSource>().Play();
+            }
         }
     }
 
