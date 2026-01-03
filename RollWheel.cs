@@ -1,0 +1,50 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Xml.Serialization;
+using UnityEngine;
+using UnityEngine.Rendering.Universal.Internal;
+
+public class RollWheel : MonoBehaviour
+{
+    public List<float> rots;
+    public List<float> chances;
+    public float rollTime;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        Roll();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    private IEnumerator RollAnim(int final)
+    {
+        float startTime = Time.time;
+        while (Time.time - startTime < rollTime)
+        {
+            transform.Rotate(new Vector3(0, 0, Time.deltaTime * 3000));        
+            yield return null;
+        }
+        transform.rotation = Quaternion.Euler(new Vector3(0f, -90f, rots[final]));
+    }
+
+    public int Roll()
+    {
+
+        float choice = UnityEngine.Random.Range(0f, 1f);
+        int final = 0;
+        for (int i = 0; i < chances.Count; i++)
+        {
+            if(chances[i]/100f > choice)
+            {
+                final = i;
+            }
+        }
+        StartCoroutine(RollAnim(final));
+        return final;
+    }
+}
