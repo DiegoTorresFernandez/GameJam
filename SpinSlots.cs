@@ -29,6 +29,7 @@ public class SpinSlots : MonoBehaviour
         if(transform.position.y < -0.2f)
         {
             handler.Roll();
+            transform.GetChild(0).GetComponent<AudioSource>().Play();
             dragging = false;
         }
         if(!dragging)
