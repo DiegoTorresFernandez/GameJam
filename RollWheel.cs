@@ -29,6 +29,7 @@ public class RollWheel : MonoBehaviour
             transform.Rotate(new Vector3(0, 0, Time.deltaTime * 3000));        
             yield return null;
         }
+        transform.GetChild(0).GetComponent<AudioSource>().Play();
         transform.rotation = Quaternion.Euler(new Vector3(0f, -90f, rots[final]));
     }
 
