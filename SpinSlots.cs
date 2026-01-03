@@ -25,15 +25,15 @@ public class SpinSlots : MonoBehaviour
             dragging = false;
         }
         if (dragging)
-            transform.position = Vector2.Lerp(transform.position, new Vector2(7.95f, Math.Clamp(Camera.main.ScreenToWorldPoint(Input.mousePosition).y, -1.75f, 2.08f)), .05f);
-        if(transform.position.y < -1.06f)
+            transform.position = Vector2.Lerp(transform.position, new Vector2(7.95f, Math.Clamp(Camera.main.ScreenToWorldPoint(Input.mousePosition).y, -0.26f, 3.55f)), .05f);
+        if(transform.position.y < -0.2f)
         {
             handler.Roll();
             dragging = false;
         }
         if(!dragging)
         {
-            transform.position = Vector2.Lerp(transform.position, new Vector2(7.95f, 2.08f), .05f);
+            transform.position = Vector2.Lerp(transform.position, new Vector2(7.95f, 3.55f), .05f);
         }
     }
 }
