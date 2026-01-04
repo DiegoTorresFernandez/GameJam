@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.XR;
 
@@ -7,9 +9,34 @@ public class SpinSlots : MonoBehaviour
     bool dragging = false;
     public Handler handler;
     public SpriteRenderer darken;
+    public GameObject betText;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
+    }
+
+    IEnumerator ErrorText()
+    {
+        RectTransform rect = betText.GetComponent<RectTransform>();
+        Vector2 originalPos = rect.anchoredPosition;
+
+        betText.transform.GetChild(0).GetComponent<TextMeshProUGUI>().color = Color.maroon;
+
+        for (int i = 0; i < 200; i++)
+        {
+            rect.anchoredPosition = originalPos +
+                new Vector2(
+                    UnityEngine.Random.Range(-5f, 5f),
+                    UnityEngine.Random.Range(-5f, 5f)
+                );
+
+            yield return null;
+        }
+
+        rect.anchoredPosition = originalPos;
+
+        betText.transform.GetChild(0).GetComponent<TextMeshProUGUI>().color = Color.black;
 
     }
 
@@ -60,6 +87,11 @@ public class SpinSlots : MonoBehaviour
             {
                 handler.Roll();
                 transform.GetChild(0).GetComponent<AudioSource>().Play();
+            }
+            else
+            {
+                StartCoroutine(ErrorText());
+                transform.GetChild(1).GetComponent<AudioSource>().Play();
             }
             dragging = false;
         }

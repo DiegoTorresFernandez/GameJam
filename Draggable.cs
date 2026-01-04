@@ -10,6 +10,7 @@ public class Draggable : MonoBehaviour
     public Handler handler;
     public BoxCollider2D man;
     public BoxCollider2D bet;
+    public bool beingBet;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,10 +19,15 @@ public class Draggable : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (handler.killAllBets && beingBet)
+        {
+            handler.betItems[type]--;
+            Destroy(gameObject);
+        }
         Vector2 mousePos = (Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition);
         if (GetComponent<BoxCollider2D>().bounds.Contains(mousePos))
         {
-            if (Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonDown(0) && !handler.rolling)
             {
                 if (bet.bounds.Contains(mousePos))
                     handler.betItems[type]--;
@@ -34,7 +40,8 @@ public class Draggable : MonoBehaviour
                     handler.inventory[type]--;
                     handler.transform.GetChild(1).GetComponent<AudioSource>().Play();
                 }
-                if(!spawner) {
+                if (!spawner)
+                {
                     dragging = true;
                     handler.transform.GetChild(1).GetComponent<AudioSource>().Play();
                 }
@@ -52,9 +59,10 @@ public class Draggable : MonoBehaviour
                 }
                 if (bet.bounds.Contains(mousePos))
                 {
+                    beingBet = true;
                     handler.betItems[type]++;
                 }
-                if(!spawner)
+                if (!spawner)
                 {
                     handler.transform.GetChild(2).GetComponent<AudioSource>().Play();
                 }

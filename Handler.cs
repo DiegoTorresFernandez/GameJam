@@ -21,10 +21,12 @@ public class Handler : MonoBehaviour
     public List<TextMeshProUGUI> texts;
     public List<RollWheel> wheels;
     public TextMeshProUGUI betPrice;
+    public TextMeshProUGUI weight;
     public SpawnOrgans spawnOrgans;
     public float balance = 260;
     public bool rolling = false;
     public float current_winnings = 0;
+    public bool killAllBets;
     float rolltime;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -66,7 +68,12 @@ public class Handler : MonoBehaviour
             totalBet += itemCount * itemValue;
         }
         betPrice.text = "BET AMOUNT: $" + totalBet.ToString();
-        updateWorth();
+        updateWorth(totalBet);
+    }
+
+    void Lose()
+    {
+
     }
 
     //updates current winnings and starts the roll
@@ -125,7 +132,6 @@ public class Handler : MonoBehaviour
         {
             current_winnings = (results[0] + 0) * totalBet;
         }
-
         int[] organsToSpawn = PayOutInOrgans(current_winnings);
         StartCoroutine(spawnDelay(organsToSpawn));
     }
@@ -133,7 +139,10 @@ public class Handler : MonoBehaviour
     IEnumerator spawnDelay(int[] organsToSpawn)
     {
         yield return new WaitForSeconds(4);
+        if (current_winnings == 0) killAllBets = true;
         spawnOrgans.Spawn(organsToSpawn[0], organsToSpawn[1], organsToSpawn[2], organsToSpawn[3], organsToSpawn[4]);
+        yield return new WaitForSeconds(Time.deltaTime * 2);
+        killAllBets = false;
     }
 
     int[] organValues = new int[] { 15, 25, 40, 60, 100 };
@@ -167,7 +176,7 @@ public class Handler : MonoBehaviour
         return payout;
     }
 
-    public void updateWorth()
+    public void updateWorth(int totalBet)
     {
         float totalWorth = 0f;
         for (int i = 0; i < inventory.Count; i++)
@@ -194,6 +203,37 @@ public class Handler : MonoBehaviour
             }
             totalWorth += itemCount * itemValue;
         }
+        float totalWeight = 0f;
+        for (int i = 0; i < inventory.Count; i++)
+        {
+            int itemCount = inventory[i];
+            int itemValue = 0;
+            switch (i)
+            {
+                case 0:
+                    itemValue = 3;
+                    break;
+                case 1:
+                    itemValue = 2;
+                    break;
+                case 2:
+                    itemValue = 2;
+                    break;
+                case 3:
+                    itemValue = 1;
+                    break;
+                case 4:
+                    itemValue = 3;
+                    break;
+            }
+            totalWeight += itemCount * itemValue;
+        }
+        if (totalBet == 0 && balance == 0)
+        {
+            Lose();
+            return;
+        }
         wheels[2].baltext.text = "YOUR WORTH: $" + totalWorth.ToString();
+        weight.text = "YOUR Weight: " + totalWeight.ToString() + "lbs";
     }
 }

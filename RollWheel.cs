@@ -28,7 +28,6 @@ public class RollWheel : MonoBehaviour
         transform.rotation = Quaternion.Euler(new Vector3(0f, -90f, rots[final]));
         if (rollTime == 4)
         {
-            handler.updateWorth();
             baltext.text = "YOUR WORTH: $" + handler.balance.ToString();
             if (handler.current_winnings > 0)
             {
