@@ -1431,11 +1431,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d84c242808955f4587c44941340d9fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  inventory: 0100000001000000010000000100000001000000
   wheels:
   - {fileID: 1984525519}
   - {fileID: 1765520272}
   - {fileID: 102505940}
-  balance: 100
+  balance: 260
 --- !u!4 &1153185253
 Transform:
   m_ObjectHideFlags: 0

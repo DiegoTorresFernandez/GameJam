@@ -5,8 +5,9 @@ using UnityEngine;
 
 public class Handler : MonoBehaviour
 {
+    public List<int> inventory;
     public List<RollWheel> wheels;
-    public float balance = 100;
+    public float balance = 260;
     bool rolling = false;
     float rolltime;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
