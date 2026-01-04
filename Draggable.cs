@@ -9,6 +9,7 @@ public class Draggable : MonoBehaviour
     public int type;
     public Handler handler;
     public BoxCollider2D man;
+    public BoxCollider2D bet;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -22,6 +23,7 @@ public class Draggable : MonoBehaviour
         {
             if (Input.GetMouseButtonDown(0))
             {
+                handler.betItems[type]--;
                 if (spawner && handler.inventory[type] > 0)
                 {
                     GameObject boy = Instantiate(gameObject, transform);
@@ -33,14 +35,18 @@ public class Draggable : MonoBehaviour
                 dragging = true;
             }
         }
-        if (!Input.GetMouseButton(0))
+        if (Input.GetMouseButtonUp(0))
         {
-            dragging = false;
             if(!spawner && man.bounds.Contains((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition)))
             {
                 handler.inventory[type]++;
                 Destroy(gameObject);
             }
+            if(bet.bounds.Contains((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition)) && dragging)
+            {
+                handler.betItems[type]++;
+            }
+            dragging = false;
         }
         if (dragging && !spawner)
             transform.position = (Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition);

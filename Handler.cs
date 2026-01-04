@@ -16,6 +16,7 @@ public class Handler : MonoBehaviour
     //0 is intestines
     //4 is brain
     public List<int> inventory;
+    public List<int> betItems;
     public List<TextMeshProUGUI> texts;
     public List<RollWheel> wheels;
     public float balance = 260;
