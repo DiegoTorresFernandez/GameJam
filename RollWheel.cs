@@ -49,7 +49,6 @@ public class RollWheel : MonoBehaviour
 
     public int Roll()
     {
-
         float choice = UnityEngine.Random.Range(0f, 1f);
         int final = 0;
         for (int i = 0; i < chances.Count; i++)

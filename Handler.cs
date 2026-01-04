@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -33,13 +34,12 @@ public class Handler : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(rolltime <= 0f) rolling = false;
-        if(rolling) rolltime-=Time.deltaTime;
+        if (rolltime <= 0f) rolling = false;
+        if (rolling) rolltime -= Time.deltaTime;
         for (int i = 0; i < texts.Count; i++)
         {
             texts[i].text = inventory[i].ToString();
         }
-        // change me
         int totalBet = 0;
         for (int i = 0; i < betItems.Count; i++)
         {
@@ -66,15 +66,42 @@ public class Handler : MonoBehaviour
             totalBet += itemCount * itemValue;
         }
         betPrice.text = "BET AMOUNT: $" + totalBet.ToString();
+        updateWorth();
     }
 
     //updates current winnings and starts the roll
     public void Roll()
     {
-        if(rolling) return;
+        current_winnings = 0;
+        if (rolling) return;
         rolling = true;
         rolltime = 4.5f;
         transform.GetChild(0).GetComponent<AudioSource>().Play();
+        int totalBet = 0;
+        for (int i = 0; i < betItems.Count; i++)
+        {
+            int itemCount = betItems[i];
+            int itemValue = 0;
+            switch (i)
+            {
+                case 0:
+                    itemValue = 15;
+                    break;
+                case 1:
+                    itemValue = 25;
+                    break;
+                case 2:
+                    itemValue = 40;
+                    break;
+                case 3:
+                    itemValue = 60;
+                    break;
+                case 4:
+                    itemValue = 100;
+                    break;
+            }
+            totalBet += itemCount * itemValue;
+        }
         //in results, value 0 at an index means it rolled intestines, value 4 at an index is brain
         List<int> results = new List<int>();
         foreach (RollWheel wheel in wheels)
@@ -82,24 +109,30 @@ public class Handler : MonoBehaviour
             results.Add(wheel.Roll());
         }
 
-        if(results[0] == results[1] && results[1] == results[2])
+        if (results[0] == results[1] && results[1] == results[2])
         {
-            current_winnings = Mathf.Pow(2, results[0]+2) * 10;
+            current_winnings = Mathf.Pow(2, results[0] + 2) * totalBet;
         }
-        if(results[0] == results[1] && results[1] != results[2])
+        if (results[0] == results[1] && results[1] != results[2])
         {
-            current_winnings = (results[0]+0) * 10;
+            current_winnings = (results[0] + 0) * totalBet;
         }
-        if(results[0] != results[1] && results[1] == results[2])
+        if (results[0] != results[1] && results[1] == results[2])
         {
-            current_winnings = (results[1]+0) * 10;
+            current_winnings = (results[1] + 0) * totalBet;
         }
-        if(results[0] == results[2] && results[0] != results[1])
+        if (results[0] == results[2] && results[0] != results[1])
         {
-            current_winnings = (results[0]+0) * 10;
+            current_winnings = (results[0] + 0) * totalBet;
         }
 
         int[] organsToSpawn = PayOutInOrgans(current_winnings);
+        StartCoroutine(spawnDelay(organsToSpawn));
+    }
+
+    IEnumerator spawnDelay(int[] organsToSpawn)
+    {
+        yield return new WaitForSeconds(4);
         spawnOrgans.Spawn(organsToSpawn[0], organsToSpawn[1], organsToSpawn[2], organsToSpawn[3], organsToSpawn[4]);
     }
 
@@ -113,7 +146,15 @@ public class Handler : MonoBehaviour
 
         while (winnings >= minValue)
         {
-            int rolled = wheels[0].Roll();
+            float choice = UnityEngine.Random.Range(0f, 1f);
+            int rolled = 0;
+            for (int i = 0; i < wheels[0].chances.Count; i++)
+            {
+                if (wheels[0].chances[i] / 100f > choice)
+                {
+                    rolled = i;
+                }
+            }
             int value = organValues[rolled];
 
             if (winnings >= value)
