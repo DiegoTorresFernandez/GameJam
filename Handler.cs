@@ -25,6 +25,7 @@ public class Handler : MonoBehaviour
     public SpawnOrgans spawnOrgans;
     public GameObject quota;
     public TextMeshProUGUI quotaText;
+    int quotanum = 1;
     float quotaWeight;
     float quotaBalance;
     public float balance = 260;
@@ -37,7 +38,7 @@ public class Handler : MonoBehaviour
     {
         quotaBalance = 300;
         quotaWeight = 12;
-        quotaText.text = "Quota: $" + quotaBalance.ToString() + " " + quotaWeight.ToString() + "lbs";
+        quotaText.text = "Quota " + quotanum.ToString() + ": $" + quotaBalance.ToString() + " " + quotaWeight.ToString() + "lbs";
     }
 
     // Update is called once per frame
@@ -270,7 +271,8 @@ public class Handler : MonoBehaviour
             StartCoroutine(metQuota());
             quotaWeight *= 2;
             quotaBalance *= 2;
-            quotaText.text = "Quota: $" + quotaBalance.ToString() + " " + quotaWeight.ToString() + "lbs";
+            quotanum++;
+            quotaText.text = "Quota " + quotanum.ToString() + ": $" + quotaBalance.ToString() + " " + quotaWeight.ToString() + "lbs";
         }
     }
 }
