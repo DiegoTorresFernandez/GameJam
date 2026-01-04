@@ -23,6 +23,10 @@ public class Handler : MonoBehaviour
     public TextMeshProUGUI betPrice;
     public TextMeshProUGUI weight;
     public SpawnOrgans spawnOrgans;
+    public GameObject quota;
+    public TextMeshProUGUI quotaText;
+    float quotaWeight;
+    float quotaBalance;
     public float balance = 260;
     public bool rolling = false;
     public float current_winnings = 0;
@@ -31,6 +35,9 @@ public class Handler : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        quotaBalance = 300;
+        quotaWeight = 12;
+        quotaText.text = "Quota: $" + quotaBalance.ToString() + " " + quotaWeight.ToString() + "lbs";
     }
 
     // Update is called once per frame
@@ -74,6 +81,24 @@ public class Handler : MonoBehaviour
     void Lose()
     {
 
+    }
+
+    IEnumerator metQuota()
+    {
+        quota.transform.GetChild(0).GetComponent<AudioSource>().Play();
+        while (quota.GetComponent<SpriteRenderer>().color.a < 0.99f)
+        {
+            quota.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, Mathf.Lerp(quota.GetComponent<SpriteRenderer>().color.a, 1, .01f));
+            yield return null;
+        }
+        
+        yield return new WaitForSeconds(3);
+
+        while (quota.GetComponent<SpriteRenderer>().color.a > 0.01f)
+        {
+            quota.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, Mathf.Lerp(quota.GetComponent<SpriteRenderer>().color.a, 0, .01f));
+            yield return null;
+        }
     }
 
     //updates current winnings and starts the roll
@@ -235,5 +260,12 @@ public class Handler : MonoBehaviour
         }
         wheels[2].baltext.text = "YOUR WORTH: $" + totalWorth.ToString();
         weight.text = "YOUR Weight: " + totalWeight.ToString() + "lbs";
+
+        if (totalWeight >= quotaWeight && totalWorth >= quotaBalance)
+        {
+            StartCoroutine(metQuota());
+            quotaWeight *= 2;
+            quotaBalance *= 2;
+        }
     }
 }
