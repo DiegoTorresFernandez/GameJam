@@ -2,7 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Handler : MonoBehaviour
 {
@@ -28,7 +30,6 @@ public class Handler : MonoBehaviour
     int quotanum = 1;
     float quotaWeight;
     float quotaBalance;
-    public float balance = 260;
     public bool rolling = false;
     public float current_winnings = 0;
     public bool killAllBets;
@@ -79,9 +80,10 @@ public class Handler : MonoBehaviour
         updateWorth(totalBet);
     }
 
-    void Lose()
+    IEnumerator Lose()
     {
-
+        yield return new WaitForSeconds(3);
+        SceneManager.LoadScene("SampleScene");
     }
 
     IEnumerator metQuota()
@@ -254,10 +256,11 @@ public class Handler : MonoBehaviour
             }
             totalWeight += itemCount * itemValue;
         }
-        if (totalBet == 0 && balance == 0)
+        print(totalBet);
+        print(totalWorth);
+        if (totalBet == 0 && totalWorth == 0)
         {
-            Lose();
-            return;
+            StartCoroutine(Lose());
         }
         for (int i = 0; i < betItems.Count; i++)
         {
