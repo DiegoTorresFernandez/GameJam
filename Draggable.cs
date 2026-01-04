@@ -13,17 +13,18 @@ public class Draggable : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if(!spawner) dragging = true;
+        if (!spawner) dragging = true;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (GetComponent<BoxCollider2D>().bounds.Contains((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition)))
+        Vector2 mousePos = (Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        if (GetComponent<BoxCollider2D>().bounds.Contains(mousePos))
         {
             if (Input.GetMouseButtonDown(0))
             {
-                if(bet.bounds.Contains((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition)))
+                if (bet.bounds.Contains(mousePos))
                     handler.betItems[type]--;
                 if (spawner && handler.inventory[type] > 0)
                 {
@@ -33,23 +34,27 @@ public class Draggable : MonoBehaviour
                     boy.transform.localScale = transform.localScale;
                     handler.inventory[type]--;
                 }
-                dragging = true;
+                if(!spawner)
+                    dragging = true;
             }
         }
         if (Input.GetMouseButtonUp(0))
         {
-            if(!spawner && man.bounds.Contains((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition)))
+            if (dragging)
             {
-                handler.inventory[type]++;
-                Destroy(gameObject);
+                if (!spawner && man.bounds.Contains(mousePos))
+                {
+                    handler.inventory[type]++;
+                    Destroy(gameObject);
+                }
+                if (bet.bounds.Contains(mousePos))
+                {
+                    handler.betItems[type]++;
+                }
+                dragging = false;
             }
-            if(bet.bounds.Contains((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition)) && dragging)
-            {
-                handler.betItems[type]++;
-            }
-            dragging = false;
         }
         if (dragging && !spawner)
-            transform.position = (Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            transform.position = mousePos;
     }
 }
