@@ -16,6 +16,7 @@ public class Handler : MonoBehaviour
     //0 is intestines
     //4 is brain
     public List<int> inventory;
+    public List<TextMeshProUGUI> texts;
     public List<RollWheel> wheels;
     public float balance = 260;
     bool rolling = false;
@@ -30,6 +31,10 @@ public class Handler : MonoBehaviour
     {
         if(rolltime <= 0f) rolling = false;
         if(rolling) rolltime-=Time.deltaTime;
+        for (int i = 0; i < texts.Count; i++)
+        {
+            texts[i].text = inventory[i].ToString();
+        }
     }
 
     public void Roll()

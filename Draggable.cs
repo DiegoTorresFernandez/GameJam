@@ -1,3 +1,4 @@
+using UnityEditor.Scripting;
 using UnityEngine;
 using UnityEngine.XR;
 
@@ -7,6 +8,7 @@ public class Draggable : MonoBehaviour
     public bool spawner = false;
     public int type;
     public Handler handler;
+    public BoxCollider2D man;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -34,6 +36,11 @@ public class Draggable : MonoBehaviour
         if (!Input.GetMouseButton(0))
         {
             dragging = false;
+            if(!spawner && man.bounds.Contains((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition)))
+            {
+                handler.inventory[type]++;
+                Destroy(gameObject);
+            }
         }
         if (dragging && !spawner)
             transform.position = (Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition);
