@@ -37,6 +37,7 @@ public class Handler : MonoBehaviour
         {
             texts[i].text = inventory[i].ToString();
         }
+        // change me
         int totalBet = 0;
         betPrice.text = "Bet Amount: $" + totalBet.ToString();
     }
