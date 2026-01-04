@@ -5,6 +5,16 @@ using UnityEngine;
 
 public class Handler : MonoBehaviour
 {
+
+    //KEY
+    //0 - intestines / $15 / 3lbs
+    //1 - liver / $25 / 2lbs
+    //2 - lungs / $40 / 2lbs
+    //3 - heart / $60 / 1lb
+    //4 - brain / $100 / 3lb
+
+    //0 is intestines
+    //4 is brain
     public List<int> inventory;
     public List<RollWheel> wheels;
     public float balance = 260;
@@ -29,6 +39,7 @@ public class Handler : MonoBehaviour
         rolltime = 4.5f;
         balance -= 10f;
         transform.GetChild(0).GetComponent<AudioSource>().Play();
+        //in results, value 0 at an index means it rolled intestines, value 4 at an index is brain
         List<int> results = new List<int>();
         foreach (RollWheel wheel in wheels)
         {
@@ -51,5 +62,28 @@ public class Handler : MonoBehaviour
         {
             balance += (results[0]+0) * 10;
         }
+    }
+
+    int[] organValues = new int[] { 15, 25, 40, 60, 100 };
+
+    //returns array telling how many of each organ to payout
+    public int[] PayOutInOrgans(float winnings)
+    {
+        int[] payout = new int[5];   // 0=intestines ... 4=brain
+        int minValue = organValues[0];
+
+        while (winnings >= minValue)
+        {
+            int rolled = wheels[0].Roll();
+            int value = organValues[rolled];
+
+            if (winnings >= value)
+            {
+                payout[rolled] += 1;
+                winnings -= value;
+            }
+        }
+
+        return payout;
     }
 }
