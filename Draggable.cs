@@ -32,15 +32,19 @@ public class Draggable : MonoBehaviour
                     boy.GetComponent<Draggable>().spawner = false;
                     boy.transform.localScale = transform.localScale;
                     handler.inventory[type]--;
+                    handler.transform.GetChild(1).GetComponent<AudioSource>().Play();
                 }
-                if(!spawner)
+                if(!spawner) {
                     dragging = true;
+                    handler.transform.GetChild(1).GetComponent<AudioSource>().Play();
+                }
             }
         }
         if (Input.GetMouseButtonUp(0))
         {
             if (dragging)
             {
+                dragging = false;
                 if (!spawner && man.bounds.Contains(mousePos))
                 {
                     handler.inventory[type]++;
@@ -50,7 +54,10 @@ public class Draggable : MonoBehaviour
                 {
                     handler.betItems[type]++;
                 }
-                dragging = false;
+                if(!spawner)
+                {
+                    handler.transform.GetChild(2).GetComponent<AudioSource>().Play();
+                }
             }
         }
         if (dragging && !spawner)

@@ -13,6 +13,7 @@ public class RollWheel : MonoBehaviour
     public float rollTime;
     public TextMeshProUGUI baltext;
     public Handler handler;
+    public SpriteRenderer darken;
     float initbal;
 
     private IEnumerator RollAnim(int final)
@@ -20,21 +21,28 @@ public class RollWheel : MonoBehaviour
         float startTime = Time.time;
         while (Time.time - startTime < rollTime)
         {
-            transform.Rotate(new Vector3(0, 0, Time.deltaTime * 3000));        
+            transform.Rotate(new Vector3(0, 0, Time.deltaTime * 3000));
             yield return null;
         }
         transform.GetChild(0).GetComponent<AudioSource>().Play();
         transform.rotation = Quaternion.Euler(new Vector3(0f, -90f, rots[final]));
-        if(rollTime == 4)
+        if (rollTime == 4)
         {
             handler.updateWorth();
             baltext.text = "YOUR WORTH: $" + handler.balance.ToString();
-            if(handler.current_winnings > 0)
+            if (handler.current_winnings > 0)
             {
                 transform.GetChild(1).GetComponent<AudioSource>().Play();
-            } else
+            }
+            else
             {
                 transform.GetChild(2).GetComponent<AudioSource>().Play();
+            }
+            yield return new WaitForSeconds(0.5f);
+            while (darken.color.a > .01f)
+            {
+                darken.color = new Color(1, 1, 1, Mathf.Lerp(darken.color.a, 0, .002f));
+                yield return null;
             }
         }
     }
@@ -46,7 +54,7 @@ public class RollWheel : MonoBehaviour
         int final = 0;
         for (int i = 0; i < chances.Count; i++)
         {
-            if(chances[i]/100f > choice)
+            if (chances[i] / 100f > choice)
             {
                 final = i;
             }

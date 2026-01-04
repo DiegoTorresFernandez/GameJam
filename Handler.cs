@@ -22,7 +22,7 @@ public class Handler : MonoBehaviour
     public TextMeshProUGUI betPrice;
     public SpawnOrgans spawnOrgans;
     public float balance = 260;
-    bool rolling = false;
+    public bool rolling = false;
     public float current_winnings = 0;
     float rolltime;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
