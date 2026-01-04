@@ -22,7 +22,7 @@ public class Handler : MonoBehaviour
     public TextMeshProUGUI betPrice;
     public float balance = 260;
     bool rolling = false;
-    float current_winnings = 0;
+    public float current_winnings = 0;
     float rolltime;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -149,6 +149,6 @@ public class Handler : MonoBehaviour
             }
             totalWorth += itemCount * itemValue;
         }
-        balance = totalWorth;
+        wheels[2].baltext.text = "YOUR WORTH: $" + totalWorth.ToString();
     }
 }

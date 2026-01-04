@@ -17,12 +17,6 @@ public class RollWheel : MonoBehaviour
 
     private IEnumerator RollAnim(int final)
     {
-        if(rollTime == 4)
-        {
-            handler.updateWorth();
-            initbal = handler.balance;
-            baltext.text = "YOUR WORTH: $" + initbal.ToString();
-        }
         float startTime = Time.time;
         while (Time.time - startTime < rollTime)
         {
@@ -35,7 +29,7 @@ public class RollWheel : MonoBehaviour
         {
             handler.updateWorth();
             baltext.text = "YOUR WORTH: $" + handler.balance.ToString();
-            if(initbal >= handler.balance)
+            if(handler.current_winnings > 0)
             {
                 transform.GetChild(1).GetComponent<AudioSource>().Play();
             } else
