@@ -26,7 +26,9 @@ public class Handler : MonoBehaviour
     public TextMeshProUGUI weight;
     public SpawnOrgans spawnOrgans;
     public GameObject quota;
+    public AudioSource music;
     public TextMeshProUGUI quotaText;
+    public GameObject loseScreen;
     int quotanum = 1;
     float quotaWeight;
     float quotaBalance;
@@ -82,7 +84,14 @@ public class Handler : MonoBehaviour
 
     IEnumerator Lose()
     {
-        yield return new WaitForSeconds(3);
+        loseScreen.SetActive(true);
+        music.Stop();
+        foreach (TextMeshProUGUI text in FindObjectsByType<TextMeshProUGUI>(FindObjectsSortMode.None))
+        {
+            text.enabled = false;
+        }
+        
+        yield return new WaitForSeconds(3.6f);
         SceneManager.LoadScene("SampleScene");
     }
 
@@ -256,8 +265,6 @@ public class Handler : MonoBehaviour
             }
             totalWeight += itemCount * itemValue;
         }
-        print(totalBet);
-        print(totalWorth);
         if (totalBet == 0 && totalWorth == 0)
         {
             StartCoroutine(Lose());
