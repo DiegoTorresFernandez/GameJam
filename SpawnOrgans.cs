@@ -11,7 +11,7 @@ public class SpawnOrgans : MonoBehaviour
 
     void Start()
     {
-        Spawn(2, 2, 2, 2, 2);
+        // Spawn(2, 2, 2, 2, 2);
     }
 
     public void Spawn(int intenstines, int livers, int lungs, int hearts, int brains)

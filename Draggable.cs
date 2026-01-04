@@ -4,7 +4,7 @@ using UnityEngine.XR;
 
 public class Draggable : MonoBehaviour
 {
-    bool dragging = false;
+    public bool dragging = false;
     public bool spawner = false;
     public int type;
     public Handler handler;
@@ -27,9 +27,9 @@ public class Draggable : MonoBehaviour
                     handler.betItems[type]--;
                 if (spawner && handler.inventory[type] > 0)
                 {
-                    GameObject boy = Instantiate(gameObject, transform);
+                    GameObject boy = Instantiate(gameObject, transform.position, Quaternion.identity);
+                    boy.GetComponent<Draggable>().dragging = true;
                     boy.GetComponent<Draggable>().spawner = false;
-                    boy.transform.parent = null;
                     boy.transform.localScale = transform.localScale;
                     handler.inventory[type]--;
                 }
