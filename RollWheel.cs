@@ -19,8 +19,9 @@ public class RollWheel : MonoBehaviour
     {
         if(rollTime == 4)
         {
+            handler.updateWorth();
             initbal = handler.balance;
-            baltext.text = "Balance: $" + handler.balance.ToString();
+            baltext.text = "YOUR WORTH: $" + initbal.ToString();
         }
         float startTime = Time.time;
         while (Time.time - startTime < rollTime)
@@ -32,6 +33,7 @@ public class RollWheel : MonoBehaviour
         transform.rotation = Quaternion.Euler(new Vector3(0f, -90f, rots[final]));
         if(rollTime == 4)
         {
+            handler.updateWorth();
             baltext.text = "YOUR WORTH: $" + handler.balance.ToString();
             if(initbal >= handler.balance)
             {

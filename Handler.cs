@@ -22,6 +22,7 @@ public class Handler : MonoBehaviour
     public TextMeshProUGUI betPrice;
     public float balance = 260;
     bool rolling = false;
+    float current_winnings = 0;
     float rolltime;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -66,12 +67,12 @@ public class Handler : MonoBehaviour
         betPrice.text = "BET AMOUNT: $" + totalBet.ToString();
     }
 
+    //updates current winnings and starts the roll
     public void Roll()
     {
         if(rolling) return;
         rolling = true;
         rolltime = 4.5f;
-        balance -= 10f;
         transform.GetChild(0).GetComponent<AudioSource>().Play();
         //in results, value 0 at an index means it rolled intestines, value 4 at an index is brain
         List<int> results = new List<int>();
@@ -82,19 +83,19 @@ public class Handler : MonoBehaviour
 
         if(results[0] == results[1] && results[1] == results[2])
         {
-            balance += Mathf.Pow(2, results[0]+2) * 10;
+            current_winnings = Mathf.Pow(2, results[0]+2) * 10;
         }
         if(results[0] == results[1] && results[1] != results[2])
         {
-            balance += (results[0]+0) * 10;
+            current_winnings = (results[0]+0) * 10;
         }
         if(results[0] != results[1] && results[1] == results[2])
         {
-            balance += (results[1]+0) * 10;
+            current_winnings = (results[1]+0) * 10;
         }
         if(results[0] == results[2] && results[0] != results[1])
         {
-            balance += (results[0]+0) * 10;
+            current_winnings = (results[0]+0) * 10;
         }
     }
 
@@ -119,5 +120,35 @@ public class Handler : MonoBehaviour
         }
 
         return payout;
+    }
+
+    public void updateWorth()
+    {
+        float totalWorth = 0f;
+        for (int i = 0; i < inventory.Count; i++)
+        {
+            int itemCount = inventory[i];
+            int itemValue = 0;
+            switch (i)
+            {
+                case 0:
+                    itemValue = 15;
+                    break;
+                case 1:
+                    itemValue = 25;
+                    break;
+                case 2:
+                    itemValue = 40;
+                    break;
+                case 3:
+                    itemValue = 60;
+                    break;
+                case 4:
+                    itemValue = 100;
+                    break;
+            }
+            totalWorth += itemCount * itemValue;
+        }
+        balance = totalWorth;
     }
 }
