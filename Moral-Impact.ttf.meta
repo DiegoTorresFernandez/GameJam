@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 4a1d70281d7ce9341a8e4348afcd08c3
+guid: 456b16db5df686d49869f26a2a217f8a
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - REDRIPS ITALIC PERSONAL USE
+  - Moral Impact
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
