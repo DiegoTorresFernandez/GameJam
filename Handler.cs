@@ -20,6 +20,7 @@ public class Handler : MonoBehaviour
     public List<TextMeshProUGUI> texts;
     public List<RollWheel> wheels;
     public TextMeshProUGUI betPrice;
+    public SpawnOrgans spawnOrgans;
     public float balance = 260;
     bool rolling = false;
     public float current_winnings = 0;
@@ -97,6 +98,9 @@ public class Handler : MonoBehaviour
         {
             current_winnings = (results[0]+0) * 10;
         }
+
+        int[] organsToSpawn = PayOutInOrgans(current_winnings);
+        spawnOrgans.Spawn(organsToSpawn[0], organsToSpawn[1], organsToSpawn[2], organsToSpawn[3], organsToSpawn[4]);
     }
 
     int[] organValues = new int[] { 15, 25, 40, 60, 100 };
