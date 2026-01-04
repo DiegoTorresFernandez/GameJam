@@ -23,7 +23,8 @@ public class Draggable : MonoBehaviour
         {
             if (Input.GetMouseButtonDown(0))
             {
-                handler.betItems[type]--;
+                if(bet.bounds.Contains((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition)))
+                    handler.betItems[type]--;
                 if (spawner && handler.inventory[type] > 0)
                 {
                     GameObject boy = Instantiate(gameObject, transform);
