@@ -91,7 +91,7 @@ public class Handler : MonoBehaviour
             quota.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, Mathf.Lerp(quota.GetComponent<SpriteRenderer>().color.a, 1, .01f));
             yield return null;
         }
-        
+
         yield return new WaitForSeconds(3);
 
         while (quota.GetComponent<SpriteRenderer>().color.a > 0.01f)
@@ -258,6 +258,10 @@ public class Handler : MonoBehaviour
             Lose();
             return;
         }
+        for (int i = 0; i < betItems.Count; i++)
+        {
+            if (betItems[i] < 0) betItems[i] = 0;
+        }
         wheels[2].baltext.text = "YOUR WORTH: $" + totalWorth.ToString();
         weight.text = "YOUR Weight: " + totalWeight.ToString() + "lbs";
 
@@ -266,6 +270,7 @@ public class Handler : MonoBehaviour
             StartCoroutine(metQuota());
             quotaWeight *= 2;
             quotaBalance *= 2;
+            quotaText.text = "Quota: $" + quotaBalance.ToString() + " " + quotaWeight.ToString() + "lbs";
         }
     }
 }

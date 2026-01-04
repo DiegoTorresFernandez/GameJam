@@ -29,6 +29,7 @@ public class SpawnOrgans : MonoBehaviour
             Draggable drag = boi.GetComponent<Draggable>();
             drag.handler = handler;
             drag.bet = GetComponent<BoxCollider2D>();
+            drag.beingBet = true;
             drag.man = GameObject.FindGameObjectWithTag("Player").GetComponent<BoxCollider2D>();
             handler.betItems[0]++;
         }
@@ -46,6 +47,7 @@ public class SpawnOrgans : MonoBehaviour
             drag.handler = handler;
             drag.bet = GetComponent<BoxCollider2D>();
             drag.man = GameObject.FindGameObjectWithTag("Player").GetComponent<BoxCollider2D>();
+            drag.beingBet = true;
             handler.betItems[1]++;
         }
         for (int i = 0; i < lungs; i++)
@@ -62,6 +64,7 @@ public class SpawnOrgans : MonoBehaviour
             drag.handler = handler;
             drag.bet = GetComponent<BoxCollider2D>();
             drag.man = GameObject.FindGameObjectWithTag("Player").GetComponent<BoxCollider2D>();
+            drag.beingBet = true;
             handler.betItems[2]++;
         }
         for (int i = 0; i < hearts; i++)
@@ -78,6 +81,7 @@ public class SpawnOrgans : MonoBehaviour
             drag.handler = handler;
             drag.bet = GetComponent<BoxCollider2D>();
             drag.man = GameObject.FindGameObjectWithTag("Player").GetComponent<BoxCollider2D>();
+            drag.beingBet = true;
             handler.betItems[3]++;
         }
         for (int i = 0; i < brains; i++)
@@ -94,6 +98,7 @@ public class SpawnOrgans : MonoBehaviour
             drag.handler = handler;
             drag.bet = GetComponent<BoxCollider2D>();
             drag.man = GameObject.FindGameObjectWithTag("Player").GetComponent<BoxCollider2D>();
+            drag.beingBet = true;
             handler.betItems[4]++;
         }
     }
