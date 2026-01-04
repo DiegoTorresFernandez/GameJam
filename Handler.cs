@@ -39,7 +39,31 @@ public class Handler : MonoBehaviour
         }
         // change me
         int totalBet = 0;
-        betPrice.text = "Bet Amount: $" + totalBet.ToString();
+        for (int i = 0; i < betItems.Count; i++)
+        {
+            int itemCount = betItems[i];
+            int itemValue = 0;
+            switch (i)
+            {
+                case 0:
+                    itemValue = 15;
+                    break;
+                case 1:
+                    itemValue = 25;
+                    break;
+                case 2:
+                    itemValue = 40;
+                    break;
+                case 3:
+                    itemValue = 60;
+                    break;
+                case 4:
+                    itemValue = 100;
+                    break;
+            }
+            totalBet += itemCount * itemValue;
+        }
+        betPrice.text = "BET AMOUNT: $" + totalBet.ToString();
     }
 
     public void Roll()
