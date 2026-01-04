@@ -705,7 +705,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d1d9fe54d6b1154b8b80c61941a1f0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Draggable
-  spawner: 0
+  spawner: 1
   type: 1
   handler: {fileID: 1153185252}
 --- !u!61 &287373293
@@ -1296,7 +1296,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d1d9fe54d6b1154b8b80c61941a1f0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Draggable
-  spawner: 0
+  spawner: 1
   type: 2
   handler: {fileID: 1153185252}
 --- !u!61 &758162808
