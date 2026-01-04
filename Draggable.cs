@@ -1,6 +1,5 @@
-using UnityEditor.Scripting;
+using Unity.VectorGraphics;
 using UnityEngine;
-using UnityEngine.XR;
 
 public class Draggable : MonoBehaviour
 {
@@ -14,6 +13,7 @@ public class Draggable : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Application.targetFrameRate = 60;
     }
 
     // Update is called once per frame

@@ -150,9 +150,9 @@ RectTransform:
   - {fileID: 2055337924}
   m_Father: {fileID: 256269632}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 325}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &54026277
@@ -2509,10 +2509,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 256269632}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 730.9, y: -33.42}
-  m_SizeDelta: {x: 484.2, y: 50}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 152.90002, y: -33.42}
+  m_SizeDelta: {x: 484.19995, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &691064588
 MonoBehaviour:
@@ -3150,7 +3150,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 194
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3395856866206217572, guid: 67b46c20acc7f604baad2829d9165ede, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5316,10 +5316,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 256269632}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 256.5, y: -608.69}
-  m_SizeDelta: {x: 484.2, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 256.5, y: 41.309998}
+  m_SizeDelta: {x: 484.19995, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1583555383
 MonoBehaviour:
