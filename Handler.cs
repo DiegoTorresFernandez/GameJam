@@ -19,6 +19,7 @@ public class Handler : MonoBehaviour
     public List<int> betItems;
     public List<TextMeshProUGUI> texts;
     public List<RollWheel> wheels;
+    public TextMeshProUGUI betPrice;
     public float balance = 260;
     bool rolling = false;
     float rolltime;
@@ -36,6 +37,8 @@ public class Handler : MonoBehaviour
         {
             texts[i].text = inventory[i].ToString();
         }
+        int totalBet = 0;
+        betPrice.text = "Bet Amount: $" + totalBet.ToString();
     }
 
     public void Roll()
